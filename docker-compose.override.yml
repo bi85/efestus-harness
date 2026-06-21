@@ -1,0 +1,18 @@
+services:
+  odysseus:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy-net"
+      - "traefik.http.routers.efestus.rule=Host(`efestus.oddex.com.br`)"
+      - "traefik.http.routers.efestus.entrypoints=websecure"
+      - "traefik.http.routers.efestus.tls.certresolver=letsencryptresolver"
+      - "traefik.http.services.efestus.loadbalancer.server.port=7000"
+    environment:
+      - ALLOWED_ORIGINS=https://efestus.oddex.com.br
+      - SECURE_COOKIES=true
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
